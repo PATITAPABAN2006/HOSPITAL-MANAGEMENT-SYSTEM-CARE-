@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome to Care+</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+
+<style>
+/* ===== RESET ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ===== BODY WITH MEDICAL IMAGE ===== */
+body {
+    font-family: 'Roboto', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.55),
+            rgba(0, 0, 0, 0.55)
+        ),
+        url("https://static.vecteezy.com/system/resources/thumbnails/023/740/386/small/medicine-doctor-with-stethoscope-in-hand-on-hospital-background-medical-technology-healthcare-and-medical-concept-photo.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* ===== GLASS CONTAINER ===== */
+.container {
+    text-align: center;
+    padding: 50px 65px;
+    border-radius: 22px;
+    max-width: 520px;
+
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.35),
+        inset 0 0 20px rgba(255, 255, 255, 0.25);
+
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+/* ===== TITLE ===== */
+h1 {
+    margin-bottom: 35px;
+    font-size: 3rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+/* ===== GRADIENT BRAND TEXT ===== */
+span {
+    background-image: linear-gradient(135deg, #00e5ff, #ffffff, #00c853);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientMove 4s ease infinite;
+}
+.custom{
+  color:white;
+}
+
+/* ===== BUTTONS ===== */
+.button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+
+    border-radius: 8px;
+    font-size: 1.05rem;
+    text-decoration: none;
+    color: #ffffff;
+
+    background: linear-gradient(90deg, #2e7d32, #66bb6a);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+
+    transition: all 0.3s ease;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(90deg, #1b5e20, #43a047);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 600px) {
+    .container {
+        padding: 40px 30px;
+        width: 90%;
+    }
+
+    h1 {
+        font-size: 2.4rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Welcome to <span>Care+</span></h1>
+
+    <a href="{{ url_for('signup', user_type='doctors') }}" class="button">Sign Up as Doctor</a>
+    <a href="{{ url_for('signup', user_type='patients') }}" class="button">Sign Up as Patient</a>
+    <a href="{{ url_for('login', user_type='doctors') }}" class="button">Login as Doctor</a>
+    <a href="{{ url_for('login', user_type='patients') }}" class="button">Login as Patient</a>
+    <a href="{{ url_for('admin_login') }}" class="button">Admin Login</a>
+    <a href="{{ url_for('about')}}" class="custom">About Us</a>
+
+</div>
+
+</body>
+</html>

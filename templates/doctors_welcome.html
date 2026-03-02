@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor's Dashboard</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.1);
+            max-width: 1200px;
+            width: 100%;
+            margin: 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #e74c3c;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: #333;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            text-align: center;
+            color: #555;
+            font-size: 1.2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            overflow-x: auto;
+            display: block;
+        }
+
+        th, td {
+            padding: 0.8rem;
+            text-align: left;
+            border: 1px solid #ddd;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background-color: #f5f5f5;
+            color: #333;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+        }
+
+        tbody tr:hover {
+            background-color: #fbe9e7;
+        }
+
+        .patient-details {
+            background-color: #f9f9f9;
+            padding: 0.5rem;
+            margin: 0.3rem 0;
+            border-radius: 4px;
+        }
+
+        .detail-label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background-color 0.3s ease, transform 0.2s;
+            text-align: center;
+            font-size: 0.85rem;
+            margin: 0.2rem;
+        }
+
+        .btn:hover {
+            background: linear-gradient(45deg, #0056b3, #003f7f);
+            transform: translateY(-2px);
+        }
+
+        .logout-btn {
+            margin-top: 1.5rem;
+            background-color: #dc3545;
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .logout-btn:hover {
+            background-color: #a71d2a;
+        }
+
+        .no-appointments {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #777;
+            margin-top: 2rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome, {{ user['name'] }}</h1>
+        <p>Manage your appointments, prescriptions, and billing below.</p>
+
+        {% if appointments %}
+        <h2>Appointments</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Patient Name</th>
+                    <th>Patient Details</th>
+                    <th>Appointment Time</th>
+                    <th>Status</th>
+                    <th>Notes/Symptoms</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appointment in appointments %}
+                <tr>
+                    <td>{{ appointment['patient_name'] }}</td>
+                    <td>
+                        <div class="patient-details">
+                            <div><span class="detail-label">Age:</span> {{ appointment['patient_age'] or 'N/A' }}</div>
+                            <div><span class="detail-label">Gender:</span> {{ appointment['patient_gender'] or 'N/A' }}</div>
+                            <div><span class="detail-label">DOB:</span> {{ appointment['patient_dob'] or 'N/A' }}</div>
+                            <div><span class="detail-label">Blood Group:</span> {{ appointment['patient_blood_group'] or 'N/A' }}</div>
+                            <div><span class="detail-label">Phone:</span> {{ appointment['patient_phone'] or 'N/A' }}</div>
+                        </div>
+                    </td>
+                    <td>{{ appointment['time'] }}</td>
+                    <td>{{ appointment['status'] }}</td>
+                    <td>
+                        <strong>Appointment Notes:</strong> {{ appointment['notes'] or 'No notes' }}<br>
+                        <strong>Patient Symptoms:</strong> {{ appointment['patient_symptoms'] or 'Not specified' }}
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <a href="{{ url_for('add_prescription', appointment_id=appointment['A_ID']) }}" class="btn">Add Prescription</a>
+                            <a href="{{ url_for('generate_bill', appointment_id=appointment['A_ID']) }}" class="btn">Generate Bill</a>
+                            <a href="{{ url_for('view_prescriptions') }}" class="btn">View Prescriptions</a>
+                            <a href="{{ url_for('view_bill', appointment_id=appointment['A_ID']) }}" class="btn">View Bill</a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="no-appointments">
+            <p>No appointments available at the moment.</p>
+        </div>
+        {% endif %}
+
+        <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+    </div>
+</body>
+</html>

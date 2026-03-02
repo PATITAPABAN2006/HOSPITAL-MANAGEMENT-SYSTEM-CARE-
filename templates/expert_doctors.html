@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Medical Experts</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #eef2f6;
+    padding: 40px 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #1f3c88;
+    margin-bottom: 40px;
+    font-size: 36px;
+}
+
+.doctor-container {
+    max-width: 1300px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.doctor-card {
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.doctor-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+}
+
+.doctor-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: contain; /* FIXED IMAGE ISSUE */
+    background: #f4f6f8;
+    padding: 10px;
+}
+
+.doctor-info {
+    padding: 20px;
+}
+
+.doctor-info h2 {
+    font-size: 20px;
+    color: #0b3c5d;
+    margin-bottom: 6px;
+}
+
+.degree {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 6px;
+}
+
+.dept {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    background: #1f7a8c;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+.doctor-info p {
+    font-size: 14px;
+    color: #444;
+    margin: 6px 0;
+}
+
+.about {
+    margin-top: 10px;
+    font-style: italic;
+    color: #666;
+    font-size: 13px;
+    border-left: 3px solid #1f7a8c;
+    padding-left: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Our Expert Doctors</h1>
+
+<div class="doctor-container">
+
+<div class="doctor-card">
+    <img src="{{ url_for('static', filename='image/doctor-15.png') }}"
+           alt="Dr Krantimaya Mohanty">
+    <div class="doctor-info">
+        <h2>Dr Krantimaya Mohanty</h2>
+        <div class="degree"><strong>MBBS, DA, DNB (Anaesthesiology)</strong></div>
+        <div class="dept">Critical Care Medicine</div>
+        <p><strong>Experience:</strong> 9 Years</p>
+        <p><strong>Interests:</strong> Infectious Diseases, Diabetes, Regional Nerve Blocks</p>
+        <p class="about">Cricket enthusiast, zonal level player.</p>
+    </div>
+</div>
+
+<div class="doctor-card">
+   <img src="{{ url_for('static', filename='image/doctor-4 dr. sudipta acharya.jpg') }}"
+           alt="Dr Sudipta Acharya">
+    <div class="doctor-info">
+        <h2>Dr Sudipta Acharya</h2>
+        <div class="degree">MBBS, MD, DNB (Cardiology), FSCAI, FESC</div>
+        <div class="dept">Cardiology</div>
+        <p><strong>Experience:</strong> 17 Years</p>
+        <p><strong>Interests:</strong> Coronary & Peripheral Interventions</p>
+    </div>
+</div>
+    <!-- Doctor 3 -->
+    <div class="doctor-card">
+     <img src="{{ url_for('static', filename='image/doctor-26.jpg') }}"
+           alt="Dr Manoj Kumar Mansingh">
+     <div class="doctor-info">
+        <h2>Dr Manoj Kumar Mansingh</h2>
+        <div class="degree">MBBS, MS (ENT)</div>
+        <div class="dept">ENT – Endoscopic & Skull Base Surgeon</div>
+        <p><strong>Experience:</strong> 20+ Years</p>
+        <p><strong>Areas of Interest:</strong> OSAS, Skull Base Surgery, Micro Ear Surgery, PHONO Surgery</p>
+        <p class="about">Operated over 20,000 cases. Guest speaker at national & international conferences.</p>
+     </div>
+    </div>
+<div class="doctor-card">
+    <img src="{{ url_for('static', filename='image/doctor-45 dinakrishna satapathy.jpg') }}"
+           alt="Dr Dinakrishna Satpathy">
+    <div class="doctor-info">
+    <h2>Dr Dinakrishna Satpathy</h2>
+        <div class="degree">MBBS, MCh (Neurosurgery)</div>
+        <div class="dept">Neurosurgery</div>
+        <p><strong>Experience:</strong> 23 Years</p>
+        <p><strong>Areas of Interest:</strong> Vascular Neurosurgery, Cervical Spine</p>
+        <p class="about">Actively involved in public awareness and neurosurgical education.</p>
+    </div>
+</div>
+    <div class="doctor-card">
+      <img src="{{ url_for('static', filename='image/doctor-34 sharmista sarangi.png') }}"
+           alt="Dr Sharmistha Sarangi">
+        <div class="doctor-info">
+            <h2>Dr Sharmistha Sarangi</h2>
+            <div class="degree">MBBS, DNB (General Medicine)</div>
+            <div class="dept">General Medicine</div>
+            <p><strong>Experience:</strong> 20+ Years</p>
+            <p><strong>Areas of Interest:</strong> Diabetes, Rheumatology, Infectious Disease</p>
+            <p class="about">Gold Medalist, critical care expert, active in community wellness programs.</p>
+        </div>
+    </div>
+    <div class="doctor-card">
+        <img src="{{ url_for('static', filename='image/doctor-49 rashmi hedge.jpg') }}"
+         alt="Dr Rashmi Ishwar Hegde">
+        <div class="doctor-info">
+            <h2>Dr Rashmi Ishwar Hegde</h2>
+            <div class="degree">MBBS, MD (Obstetrics & Gynaecology)</div>
+            <div class="dept">Obstetrics & Gynaecology</div>
+            <p><strong>Experience:</strong> 9 Years</p>
+            <p><strong>Areas of Interest:</strong> Infertility, Laparoscopic Surgery, High-Risk Pregnancy</p>
+            <p class="about">Gold medalist and COVID-19 frontline service recognition.</p>
+        </div>
+    </div>
+    <div class="doctor-card">
+        <img src="{{ url_for('static', filename='image/doctor-63 subhasish.jpg') }}"
+         alt="Dr Subhasish Jamuda">
+        <div class="doctor-info">
+          <h2>Dr Subhasish Jamuda</h2>
+            <div class="degree">MBBS, MD (Pulmonary Medicine), IDCCM</div>
+            <div class="dept">Pulmonology</div>
+            <p><strong>Experience:</strong> 10 Years</p>
+            <p><strong>Areas of Interest:</strong> Asthma, COPD, ARDS</p>
+            <p class="about">Workaholic, strong leadership and patient counselling skills.</p>
+        </div>
+    </div>
+    <div class="doctor-card">
+    <img src="{{ url_for('static', filename='image/rohit-45.jpg') }}"
+         alt="Dr Rohit Dixit">
+        <div class="doctor-info">
+            <h2>Dr Rohit Dixit</h2>
+            <div class="degree">MBBS, DNB (General Medicine)</div>
+            <div class="dept">General Medicine</div>
+            <p><strong>Experience:</strong> 20+ Years</p>
+            <p><strong>Areas of Interest:</strong> Diabetes, Rheumatology, Infectious Disease</p>
+            <p class="about">Gold Medalist, critical care expert, active in community wellness programs.</p>
+        </div>
+    </div>
+    <div class="doctor-card">
+    <img src="{{ url_for('static', filename='image/doctor-99.png') }}"
+         alt="Dr Sweekruti Jena">
+    <div class="doctor-info">
+        <h2>Dr Sweekruti Jena</h2>
+        <div class="degree">
+            M.B.B.S (Hons., Gold Medalist), MD (Medicine), DM (Endocrinology)
+        </div>
+        <div class="dept">Endocrinology & Diabetology</div>
+
+        <p><strong>Availability:</strong> Not Available</p>
+        <p><strong>Research Experience:</strong> 3 Years</p>
+        <p><strong>Publications:</strong> Six Publications</p>
+
+        <p class="about">
+            <strong>Awards & Achievements:</strong><br>
+            Best Graduate & Gold Medalist (MBBS), TYSA – Prestigious Award for
+            Endocrinology Residents (Runner-Up) by the Endocrine Society of India.
+        </p>
+
+        <p class="about">
+            <strong>Areas of Interest:</strong><br>
+            Diabetes Medicines, Obesity, Thyroid Disorders, Puberty,
+            Calcium & Bone Disorders.
+        </p>
+    </div>
+</div>
+
+</div>
+
+</body>
+</html>
